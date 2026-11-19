@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.zouitenhamza4iet_i4.Domaine.Vehicule;
 import tn.esprit.zouitenhamza4iet_i4.Services.IVehiculeService;
+import tn.esprit.zouitenhamza4iet_i4.Services.Impls.VehiculeServiceImpl;
 
 import java.util.List;
 
@@ -45,4 +46,25 @@ public class VehiculeRestController {
     public void deleteById(@PathVariable("id") Long id) {
         vehiculeService.deleteById(id);
     }
-}
+
+
+    @PutMapping("/{idVehicule}/{idAgence}")
+    Vehicule assignToAgence(@PathVariable Long idVehicule,@PathVariable Long idAgence) {
+    return vehiculeService.assignToAgence(idVehicule,idAgence);
+    }
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}")
+    public Vehicule assignToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.assignToEquipement(idVehicule, idEquipement);
+    }
+    @PutMapping("unassignToAgence/{idVehicule}/{idAgence}")
+    Vehicule unassignToAgence(@PathVariable Long idVehicule,@PathVariable Long idAgence){
+        return vehiculeService.UnassignToAgence(idVehicule,idAgence);
+    }
+    @PutMapping("UnassignToEquipement/{idVehicule}/{idAgence}")
+    Vehicule UnassignToEquipement(@PathVariable Long idVehicule,@PathVariable Long idAgence){
+        return vehiculeService.UnassignToEquipement(idVehicule,idAgence);
+    }
+
+
+
+    }

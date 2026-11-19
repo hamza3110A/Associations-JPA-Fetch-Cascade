@@ -1,5 +1,7 @@
 package tn.esprit.zouitenhamza4iet_i4.Domaine;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -11,6 +13,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Paiement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,6 +24,8 @@ public class Paiement {
     private ModePaiement modePaiement;
 
     // Paiement * --- 1 Contrat (cote proprietaire : FK contrat_id_contrat)
+    // Ignore en JSON : le paiement est affiche dans son Contrat (composition)
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
     private Contrat contrat;
 }

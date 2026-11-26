@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import tn.esprit.zouitenhamza4iet_i4.Domaine.Maintenance;
 import tn.esprit.zouitenhamza4iet_i4.Repository.IMaintenanceRepository;
 import tn.esprit.zouitenhamza4iet_i4.Services.IMaintenanceService;
+import tn.esprit.zouitenhamza4iet_i4.WebController.dto.MaintenanceDTO;
+import tn.esprit.zouitenhamza4iet_i4.WebController.dto.MaintenanceMapper;
 import tn.esprit.zouitenhamza4iet_i4.exception.ResourceNotFoundException;
 
 import java.util.List;
@@ -14,6 +16,7 @@ import java.util.List;
 public class MaintenanceServiceImpl implements IMaintenanceService {
 
     private final IMaintenanceRepository maintenanceRepository;
+    private final MaintenanceMapper maintenanceMapper;
 
     @Override
     public Maintenance create(Maintenance maintenance) {
@@ -28,6 +31,11 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     public Maintenance findById(Long id) {
         return maintenanceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Maintenance", id));
+    }
+
+    @Override
+    public MaintenanceDTO findDtoById(Long id) {
+        return maintenanceMapper.toDto(findById(id));
     }
 
     @Override

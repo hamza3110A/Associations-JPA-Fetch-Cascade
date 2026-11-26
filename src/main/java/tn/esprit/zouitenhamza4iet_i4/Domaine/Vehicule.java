@@ -35,7 +35,8 @@ public class Vehicule {
     private Agence agence;
 
     // Vehicule * --- * Equipement (cote proprietaire : table de jointure vehicule_equipement)
-    @ManyToMany(fetch = FetchType.LAZY)
+    // PERSIST : les nouveaux equipements envoyes avec un nouveau vehicule sont crees avec lui
+    @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
     @JoinTable(name = "vehicule_equipement")
     private Set<Equipement> equipements = new HashSet<>();
 

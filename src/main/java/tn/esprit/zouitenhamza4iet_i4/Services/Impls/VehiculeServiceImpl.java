@@ -108,5 +108,17 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     }
 
-
+    @Override
+    public Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence) {
+        if (vehicule.getIdVehicule() != null) {
+            throw new IllegalArgumentException("Un nouveau véhicule ne doit pas avoir d'identifiant");
+        }
+        verifier(vehicule);
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", idAgence));
+        // affectation de l'agence au vehicule (Vehicule est le cote proprietaire)
+        vehicule.setAgence(agence);
+        // save : ajoute le vehicule + ses nouveaux equipements grace au cascade PERSIST
+        return vehiculeRepository.save(vehicule);
+    }
 }

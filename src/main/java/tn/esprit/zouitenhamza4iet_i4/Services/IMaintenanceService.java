@@ -1,6 +1,7 @@
 package tn.esprit.zouitenhamza4iet_i4.Services;
 
 import tn.esprit.zouitenhamza4iet_i4.Domaine.Maintenance;
+import tn.esprit.zouitenhamza4iet_i4.WebController.dto.MaintenanceDTO;
 
 import java.util.List;
 
@@ -9,6 +10,8 @@ public interface IMaintenanceService {
     Maintenance create(Maintenance maintenance);
 
     Maintenance findById(Long id);
+
+    MaintenanceDTO findDtoById(Long id);
 
     List<Maintenance> findAll();
 

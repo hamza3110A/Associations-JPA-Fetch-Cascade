@@ -24,5 +24,5 @@ public interface IVehiculeService {
 
     Vehicule UnassignToEquipement (Long idvehicule ,Long idEquipement);
 
-
+    Vehicule addVehiculeAndAssignToAgence(Vehicule vehicule, Long idAgence);
 }

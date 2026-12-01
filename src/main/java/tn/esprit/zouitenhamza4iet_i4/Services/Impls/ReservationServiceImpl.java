@@ -7,6 +7,7 @@ import tn.esprit.zouitenhamza4iet_i4.Repository.IReservationRepository;
 import tn.esprit.zouitenhamza4iet_i4.Services.IReservationService;
 import tn.esprit.zouitenhamza4iet_i4.exception.ResourceNotFoundException;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -39,7 +40,6 @@ public class ReservationServiceImpl implements IReservationService {
     public Reservation update(Long id, Reservation reservation) {
         Reservation existant = findById(id);
         verifier(reservation);
-        // recopie des attributs modifiables, sans toucher à l'identifiant ni aux associations
         existant.setDateDebut(reservation.getDateDebut());
         existant.setDateFin(reservation.getDateFin());
         existant.setStatut(reservation.getStatut());
@@ -54,7 +54,11 @@ public class ReservationServiceImpl implements IReservationService {
         reservationRepository.deleteById(id);
     }
 
-    // Règle de gestion : appelée à la création et à la modification
+    @Override
+    public List<Reservation> afficherReservationspardate(LocalDate date) {
+        return reservationRepository.afficherReservationspardate(date);
+    }
+
     private void verifier(Reservation reservation) {
         if (reservation.getDateDebut() != null && reservation.getDateFin() != null
                 && reservation.getDateFin().isBefore(reservation.getDateDebut())) {

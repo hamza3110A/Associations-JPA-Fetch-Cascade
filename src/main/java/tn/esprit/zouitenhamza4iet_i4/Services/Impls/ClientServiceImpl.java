@@ -39,7 +39,6 @@ public class ClientServiceImpl implements IClientService {
     public Client update(Long id, Client client) {
         Client existant = findById(id);
         verifier(client);
-        // recopie des attributs modifiables, sans toucher à l'identifiant ni aux associations
         existant.setNom(client.getNom());
         existant.setPrenom(client.getPrenom());
         existant.setEmail(client.getEmail());
@@ -57,7 +56,6 @@ public class ClientServiceImpl implements IClientService {
         clientRepository.deleteById(id);
     }
 
-    // Règle de gestion : appelée à la création et à la modification
     private void verifier(Client client) {
         if (estVide(client.getNom())) {
             throw new IllegalArgumentException("Le nom du client est obligatoire");

@@ -30,18 +30,17 @@ public class Vehicule {
     @Enumerated(EnumType.STRING)
     private StatutVehicule statut;
 
-    // Vehicule * --- 1 Agence (cote proprietaire : FK agence_id_agence)
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     private Agence agence;
 
-    // Vehicule * --- * Equipement (cote proprietaire : table de jointure vehicule_equipement)
-    // PERSIST : les nouveaux equipements envoyes avec un nouveau vehicule sont crees avec lui
-    @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
+    @ManyToMany(cascade = CascadeType.PERSIST)
     @JoinTable(name = "vehicule_equipement")
     private Set<Equipement> equipements = new HashSet<>();
 
-    // Vehicule 1 --- * Maintenance (cote inverse) : PERSIST
-    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "vehicule", cascade = CascadeType.PERSIST)
     @JsonIgnore
     private List<Maintenance> maintenances = new ArrayList<>();
+    @OneToMany(mappedBy = "vehicule")
+    @JsonIgnore
+    private List<Reservation> reservations = new ArrayList<>();
 }

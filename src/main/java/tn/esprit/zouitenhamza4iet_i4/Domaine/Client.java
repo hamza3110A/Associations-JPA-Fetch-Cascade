@@ -26,8 +26,7 @@ public class Client {
     private String numPermis;
     private LocalDate dateInscription;
 
-    // Client 1 --- * Reservation (cote inverse) : PERSIST
-    @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST)
     @JsonIgnore
     private List<Reservation> reservations = new ArrayList<>();
 }

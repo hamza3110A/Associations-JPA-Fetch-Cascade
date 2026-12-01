@@ -47,7 +47,6 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     public Maintenance update(Long id, Maintenance maintenance) {
         Maintenance existant = findById(id);
         verifier(maintenance);
-        // recopie des attributs modifiables, sans toucher à l'identifiant ni aux associations
         existant.setDateDebut(maintenance.getDateDebut());
         existant.setDateFin(maintenance.getDateFin());
         existant.setDescription(maintenance.getDescription());
@@ -62,7 +61,6 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
         maintenanceRepository.deleteById(id);
     }
 
-    // Règle de gestion : appelée à la création et à la modification
     private void verifier(Maintenance maintenance) {
         if (maintenance.getDateDebut() != null && maintenance.getDateFin() != null
                 && maintenance.getDateFin().isBefore(maintenance.getDateDebut())) {

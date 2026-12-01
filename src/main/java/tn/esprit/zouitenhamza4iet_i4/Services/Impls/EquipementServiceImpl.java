@@ -39,7 +39,6 @@ public class EquipementServiceImpl implements IEquipementService {
     public Equipement update(Long id, Equipement equipement) {
         Equipement existant = findById(id);
         verifier(equipement);
-        // recopie des attributs modifiables, sans toucher à l'identifiant ni aux associations
         existant.setLibelle(equipement.getLibelle());
         return equipementRepository.save(existant);
     }
@@ -52,7 +51,6 @@ public class EquipementServiceImpl implements IEquipementService {
         equipementRepository.deleteById(id);
     }
 
-    // Règle de gestion : appelée à la création et à la modification
     private void verifier(Equipement equipement) {
         if (estVide(equipement.getLibelle())) {
             throw new IllegalArgumentException("Le libellé de l'équipement est obligatoire");

@@ -20,7 +20,6 @@ public class Maintenance {
     private LocalDate dateFin;
     private String description;
 
-    // Maintenance * --- 1 Vehicule (cote proprietaire : FK vehicule_id_vehicule)
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     private Vehicule vehicule;
 }

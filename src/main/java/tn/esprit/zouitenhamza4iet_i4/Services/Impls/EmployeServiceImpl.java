@@ -39,7 +39,6 @@ public class EmployeServiceImpl implements IEmployeService {
     public Employe update(Long id, Employe employe) {
         Employe existant = findById(id);
         verifier(employe);
-        // recopie des attributs modifiables, sans toucher à l'identifiant ni aux associations
         existant.setNom(employe.getNom());
         existant.setPrenom(employe.getPrenom());
         existant.setRole(employe.getRole());
@@ -54,7 +53,6 @@ public class EmployeServiceImpl implements IEmployeService {
         employeRepository.deleteById(id);
     }
 
-    // Règle de gestion : appelée à la création et à la modification
     private void verifier(Employe employe) {
         if (estVide(employe.getNom())) {
             throw new IllegalArgumentException("Le nom de l'employé est obligatoire");

@@ -20,8 +20,7 @@ public class Equipement {
     private Long idEquipement;
     private String libelle;
 
-    // Equipement * --- * Vehicule (cote inverse) : aucune cascade, equipements partages
-    @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
+    @ManyToMany(mappedBy = "equipements")
     @JsonIgnore
     private Set<Vehicule> vehicules = new HashSet<>();
 }

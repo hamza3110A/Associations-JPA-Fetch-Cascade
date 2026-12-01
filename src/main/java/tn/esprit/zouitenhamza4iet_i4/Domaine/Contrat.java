@@ -23,16 +23,12 @@ public class Contrat {
     private BigDecimal montantTotal;
     private boolean valide;
 
-    // Contrat 1 --- 1 Reservation (cote proprietaire : FK reservation_id_reservation)
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
     private Reservation reservation;
 
-    // Contrat <>--- * Paiement (composition, cote inverse) : ALL + orphanRemoval
-    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL,
-               orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Paiement> paiements = new ArrayList<>();
 
-    // Synchronise les deux cotes de l'association
     public void addPaiement(Paiement paiement) {
         paiements.add(paiement);
         paiement.setContrat(this);

@@ -22,16 +22,13 @@ public class Reservation {
     @Enumerated(EnumType.STRING)
     private StatutReservation statut;
 
-    // Reservation * --- 1 Client (cote proprietaire : FK client_id_client)
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     private Client client;
 
-    // Reservation * ---> 1 Vehicule (unidirectionnelle, cote proprietaire : FK vehicule_id_vehicule)
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     private Vehicule vehicule;
 
-    // Reservation 1 --- 1 Contrat (cote inverse) : ALL
-    @OneToOne(mappedBy = "reservation", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "reservation", cascade = CascadeType.ALL)
     @JsonIgnore
     private Contrat contrat;
 }

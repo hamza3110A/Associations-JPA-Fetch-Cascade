@@ -23,9 +23,7 @@ public class Paiement {
     @Enumerated(EnumType.STRING)
     private ModePaiement modePaiement;
 
-    // Paiement * --- 1 Contrat (cote proprietaire : FK contrat_id_contrat)
-    // Ignore en JSON : le paiement est affiche dans son Contrat (composition)
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JsonIgnore
     private Contrat contrat;
 }

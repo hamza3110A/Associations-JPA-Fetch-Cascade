@@ -23,13 +23,11 @@ public class Agence {
     private String adresse;
     private String telephone;
 
-    // Agence 1 --- * Employe (cote inverse) : aucune cascade
-    @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "agence")
     @JsonIgnore
     private List<Employe> employes = new ArrayList<>();
 
-    // Agence 1 --- * Vehicule (cote inverse) : aucune cascade, un vehicule survit a son agence
-    @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "agence")
     @JsonIgnore
     private List<Vehicule> vehicules = new ArrayList<>();
 }

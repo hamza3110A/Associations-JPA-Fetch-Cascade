@@ -39,7 +39,6 @@ public class ContratServiceImpl implements IContratService {
     public Contrat update(Long id, Contrat contrat) {
         Contrat existant = findById(id);
         verifier(contrat);
-        // recopie des attributs modifiables, sans toucher à l'identifiant ni aux associations
         existant.setDateSignature(contrat.getDateSignature());
         existant.setMontantTotal(contrat.getMontantTotal());
         existant.setValide(contrat.isValide());
@@ -54,7 +53,6 @@ public class ContratServiceImpl implements IContratService {
         contratRepository.deleteById(id);
     }
 
-    // Règle de gestion : appelée à la création et à la modification
     private void verifier(Contrat contrat) {
         if (contrat.getMontantTotal() != null && contrat.getMontantTotal().signum() < 0) {
             throw new IllegalArgumentException("Le montant total ne peut pas être négatif");

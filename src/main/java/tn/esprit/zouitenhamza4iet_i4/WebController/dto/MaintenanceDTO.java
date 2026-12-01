@@ -5,10 +5,6 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
-/**
- * DTO renvoye par GET /maintenances/{id} : expose l'identifiant du vehicule
- * au lieu de l'objet Vehicule complet.
- */
 @Getter
 @Setter
 public class MaintenanceDTO {

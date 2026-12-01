@@ -39,7 +39,6 @@ public class AgenceServiceImpl implements IAgenceService {
     public Agence update(Long id, Agence agence) {
         Agence existant = findById(id);
         verifier(agence);
-        // recopie des attributs modifiables, sans toucher à l'identifiant ni aux associations
         existant.setNom(agence.getNom());
         existant.setVille(agence.getVille());
         existant.setAdresse(agence.getAdresse());
@@ -55,7 +54,6 @@ public class AgenceServiceImpl implements IAgenceService {
         agenceRepository.deleteById(id);
     }
 
-    // Règle de gestion : appelée à la création et à la modification
     private void verifier(Agence agence) {
         if (estVide(agence.getNom())) {
             throw new IllegalArgumentException("Le nom de l'agence est obligatoire");

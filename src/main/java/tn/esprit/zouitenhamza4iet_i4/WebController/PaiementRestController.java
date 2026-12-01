@@ -12,10 +12,6 @@ import tn.esprit.zouitenhamza4iet_i4.Services.IPaiementService;
 
 import java.util.List;
 
-/**
- * Lecture seule : un paiement est cree, modifie ou retire uniquement via son Contrat
- * (composition Contrat <>--- Paiement, cascade ALL + orphanRemoval).
- */
 @Tag(name = "Paiement", description = "Consultation des paiements (crees via leur contrat)")
 @RestController
 @RequestMapping("paiements")

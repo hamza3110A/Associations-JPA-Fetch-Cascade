@@ -19,7 +19,6 @@ public class Employe {
     @Enumerated(EnumType.STRING)
     private RoleEmploye role;
 
-    // Employe * --- 1 Agence (cote proprietaire : FK agence_id_agence)
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     private Agence agence;
 }

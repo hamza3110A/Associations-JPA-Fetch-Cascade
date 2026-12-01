@@ -1,7 +1,9 @@
 package tn.esprit.zouitenhamza4iet_i4.Services;
 
+import org.springframework.data.repository.query.Param;
 import tn.esprit.zouitenhamza4iet_i4.Domaine.Reservation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
@@ -15,4 +17,6 @@ public interface IReservationService {
     Reservation update(Long id, Reservation reservation);
 
     void deleteById(Long id);
+
+    List<Reservation> afficherReservationspardate(@Param("d") LocalDate date);
 }

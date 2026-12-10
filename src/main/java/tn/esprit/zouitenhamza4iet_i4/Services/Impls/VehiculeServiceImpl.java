@@ -1,6 +1,8 @@
 package tn.esprit.zouitenhamza4iet_i4.Services.Impls;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.zouitenhamza4iet_i4.Domaine.Agence;
@@ -22,7 +24,7 @@ import tn.esprit.zouitenhamza4iet_i4.exception.ResourceNotFoundException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
-
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class VehiculeServiceImpl implements IVehiculeService {
@@ -220,6 +222,12 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public List<NbVehiculesAgenceDTO> compterParAgence() {
         return vehiculeRepository.compterParAgence();
+    }
+
+    @Scheduled(fixedRate = 6000)
+    @Override
+    public void alert() {
+        log.info("alert");
     }
 
     private Vehicule getVehicule(Long id) {
